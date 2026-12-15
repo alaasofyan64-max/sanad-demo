@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاينة حية — قالب سند</title>
+<meta name="description" content="معاينة حية لقالب سند: بدّل بين الصفحات والأجهزة والوضعين الفاتح والداكن.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;display=swap">
+<style>/* ==========================================================================
+   Sanad — live preview shell (only used by preview.html)
+   ========================================================================== */
+
+:root {
+  --pv-bg: #0b0d15;
+  --pv-panel: #12151f;
+  --pv-line: #232838;
+  --pv-ink: #f2f4fa;
+  --pv-muted: #98a0b8;
+  --pv-accent: #7c5cff;
+  --pv-radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--pv-bg);
+  color: var(--pv-ink);
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-size: 15px;
+}
+
+.pv-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: .7rem 1rem;
+  background: var(--pv-panel);
+  border-block-end: 1px solid var(--pv-line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.pv-brand { display: flex; align-items: center; gap: .55rem; font-weight: 700; }
+.pv-brand img { width: 28px; height: 28px; }
+.pv-brand small { display: block; font-size: 10px; color: var(--pv-muted); font-weight: 400; letter-spacing: .08em; }
+
+.pv-group {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .25rem;
+  background: #0d1018;
+  border: 1px solid var(--pv-line);
+  border-radius: 999px;
+}
+
+.pv-group button,
+.pv-group a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .4rem .75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pv-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pv-group button:hover,
+.pv-group a:hover { color: #fff; }
+.pv-group button[aria-pressed="true"] { background: var(--pv-accent); color: #fff; }
+.pv-group svg { width: 15px; height: 15px; }
+
+.pv-spacer { margin-inline-start: auto; }
+
+.pv-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem 2rem;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(124, 92, 255, .16), transparent 70%),
+    var(--pv-bg);
+}
+
+.pv-frame {
+  width: 100%;
+  max-width: 1320px;
+  height: calc(100vh - 132px);
+  min-height: 420px;
+  background: #fff;
+  border: 1px solid var(--pv-line);
+  border-radius: var(--pv-radius);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8);
+  transition: max-width .35s cubic-bezier(.22, .61, .36, 1), height .35s cubic-bezier(.22, .61, .36, 1), border-radius .35s;
+}
+
+.pv-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+body[data-device="tablet"] .pv-frame { max-width: 834px; }
+body[data-device="mobile"] .pv-frame { max-width: 390px; height: calc(100vh - 132px); border-radius: 28px; }
+
+.pv-hint {
+  padding: .5rem 1rem 1rem;
+  text-align: center;
+  color: var(--pv-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .pv-bar { gap: .5rem; }
+  .pv-brand small { display: none; }
+  .pv-group button, .pv-group a { padding: .4rem .55rem; font-size: 12px; }
+  .pv-frame { height: calc(100vh - 190px); }
+}
+</style>
+<style>.pv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</head>
+<body data-device="desktop">
+
+<h1 class="pv-sr">معاينة قالب سند الحية</h1>
+
+<div class="pv-bar">
+  <div class="pv-brand">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTYW5hZCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRmNDZlNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdjM2FlZCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9InVybCgjbGcpIi8+CiAgPHJlY3QgeD0iMTEiIHk9IjI2IiB3aWR0aD0iNiIgaGVpZ2h0PSIxMSIgcng9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii41NSIvPgogIDxyZWN0IHg9IjIxIiB5PSIxOSIgd2lkdGg9IjYiIGhlaWdodD0iMTgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPgogIDxyZWN0IHg9IjMxIiB5PSIxMiIgd2lkdGg9IjYiIGhlaWdodD0iMjUiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMzQiIGN5PSI4LjUiIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkiLz4KPC9zdmc+Cg==" alt="">
+    <span>سند<small>LIVE PREVIEW</small></span>
+  </div>
+
+  <div class="pv-group" role="group" aria-label="اختيار الصفحة">
+    <button type="button" data-page="index.html" aria-pressed="true">الرئيسية</button>
+    <button type="button" data-page="about.html" aria-pressed="false">عن الشركة</button>
+    <button type="button" data-page="pricing.html" aria-pressed="false">الأسعار</button>
+  </div>
+
+  <div class="pv-group" role="group" aria-label="حجم الشاشة">
+    <button type="button" data-device-btn="desktop" aria-pressed="true" title="سطح المكتب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>
+      <span>سطح المكتب</span>
+    </button>
+    <button type="button" data-device-btn="tablet" aria-pressed="false" title="تابلت">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+      <span>تابلت</span>
+    </button>
+    <button type="button" data-device-btn="mobile" aria-pressed="false" title="موبايل">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+      <span>موبايل</span>
+    </button>
+  </div>
+
+  <div class="pv-spacer"></div>
+
+  <div class="pv-group" role="group" aria-label="الوضع اللوني">
+    <button type="button" data-theme-btn="light" aria-pressed="true">فاتح</button>
+    <button type="button" data-theme-btn="dark" aria-pressed="false">داكن</button>
+  </div>
+
+  <div class="pv-group">
+    <a href="index.html" target="_blank" rel="noopener">فتح في نافذة جديدة</a>
+  </div>
+</div>
+
+<div class="pv-stage">
+  <div class="pv-frame">
+    <iframe id="pv-frame" src="index.html" title="معاينة القالب" loading="eager"></iframe>
+  </div>
+</div>
+<p class="pv-hint">المعاينة تعمل على ملفات القالب مباشرة. جرّب: تبديل الوضع الداكن، القائمة على الموبايل، والأسئلة الشائعة.</p>
+
+<script>
+  (function () {
+    'use strict';
+    var frame = document.getElementById('pv-frame');
+    var page = 'index.html';
+    var device = 'desktop';
+    var theme = 'light';
+
+    function load() {
+      frame.src = page + (page.indexOf('?') === -1 ? '?' : '&') + 'theme=' + theme;
+    }
+
+    /* The template reads ?theme= so the preview can drive it without cross-frame scripting. */
+    function setPressed(selector, attr, value) {
+      document.querySelectorAll(selector).forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value));
+      });
+    }
+
+    document.querySelectorAll('[data-page]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        page = btn.getAttribute('data-page');
+        setPressed('[data-page]', 'data-page', page);
+        load();
+      });
+    });
+
+    document.querySelectorAll('[data-device-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        device = btn.getAttribute('data-device-btn');
+        document.body.setAttribute('data-device', device);
+        setPressed('[data-device-btn]', 'data-device-btn', device);
+      });
+    });
+
+    document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        theme = btn.getAttribute('data-theme-btn');
+        setPressed('[data-theme-btn]', 'data-theme-btn', theme);
+        load();
+      });
+    });
+
+    load();
+  })();
+</script>
+</body>
+</html>
