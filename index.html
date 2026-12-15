@@ -1,0 +1,2648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سند — حلول رقمية متكاملة | قالب لاندنج عربي</title>
+<meta name="description" content="سند: فريق واحد للاستراتيجية والتصميم والتطوير والتسويق. نصمّم ونبني مواقع ومتاجر وهويات بصرية تساعد الأعمال على النمو. احجز استشارة مجانية اليوم.">
+<meta name="author" content="Sanad Studio">
+<meta name="theme-color" content="#ffffff">
+
+<!-- Open Graph / social preview (replace the image with your own 1200x630 asset before publishing) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="سند">
+<meta property="og:title" content="سند — حلول رقمية متكاملة">
+<meta property="og:description" content="فريق واحد للاستراتيجية والتصميم والتطوير والتسويق. من الفكرة إلى الإطلاق.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;display=swap">
+<style>/* ==========================================================================
+   Sanad — Arabic RTL Landing Page Template
+   Version 1.0.0
+   Author: Sanad Studio
+   License: see /docs/documentation.html (template license) and CREDITS.md
+   --------------------------------------------------------------------------
+   TABLE OF CONTENTS
+   01. Design tokens (light + dark themes)
+   02. Reset & base
+   03. Typography
+   04. Layout helpers
+   05. Buttons, badges, form controls
+   06. Header & navigation
+   07. Hero
+   08. Logo strip
+   09. Section headers
+   10. Services
+   11. Work
+   12. Stats
+   13. Process
+   14. Testimonials
+   15. Pricing
+   16. FAQ
+   17. CTA band
+   18. Contact
+   19. Footer
+   20. Utilities & motion
+   21. Responsive
+   ========================================================================== */
+
+/* 01. DESIGN TOKENS ======================================================= */
+
+:root {
+  /* Brand ramp — override these four values to re-skin the whole template */
+  --brand: #4f46e5;
+  --brand-2: #7c3aed;
+  --brand-soft: #eef0ff;
+  --brand-contrast: #ffffff;
+
+  /* Neutrals */
+  --bg: #ffffff;
+  --bg-soft: #f6f7fb;
+  --bg-deep: #0b0e1a;
+  --surface: #ffffff;
+  --surface-2: #f3f4fa;
+  --ink: #0c1023;
+  --ink-2: #3d4460;
+  --muted: #6b7391;
+  --line: #e7e9f3;
+  --line-strong: #d5d8e8;
+
+  /* Accent (stars, small highlights) */
+  --accent: #f59e0b;
+
+  /* Effects */
+  --gradient: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(79, 70, 229, .12), rgba(124, 58, 237, .06));
+  --shadow-xs: 0 1px 2px rgba(12, 16, 35, .06);
+  --shadow-sm: 0 2px 8px rgba(12, 16, 35, .06), 0 1px 2px rgba(12, 16, 35, .04);
+  --shadow-md: 0 12px 32px -12px rgba(12, 16, 35, .18), 0 2px 8px rgba(12, 16, 35, .05);
+  --shadow-lg: 0 32px 64px -24px rgba(12, 16, 35, .28), 0 8px 24px -12px rgba(12, 16, 35, .12);
+  --ring: 0 0 0 4px rgba(79, 70, 229, .22);
+
+  /* Radius */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Typography */
+  --font-display: "Tajawal", "IBM Plex Sans Arabic", system-ui, "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Tajawal", system-ui, "Segoe UI", sans-serif;
+
+  --fs-xs: .8125rem;
+  --fs-sm: .9375rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+  --fs-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --fs-h2: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
+  --fs-h1: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem);
+
+  /* Rhythm */
+  --container: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(4rem, 7vw, 7.5rem);
+  --header-h: 76px;
+
+  /* Motion */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --t-fast: .18s var(--ease);
+  --t: .3s var(--ease);
+  --t-slow: .6s var(--ease);
+}
+
+/* Dark theme — a different accent family on purpose, to show the theming system */
+[data-theme="dark"] {
+  --brand: #34d399;
+  --brand-2: #22d3ee;
+  --brand-soft: rgba(52, 211, 153, .12);
+  --brand-contrast: #05201a;
+
+  --bg: #07080d;
+  --bg-soft: #0b0d15;
+  --bg-deep: #05060a;
+  --surface: #10121c;
+  --surface-2: #171b28;
+  --ink: #f4f6fb;
+  --ink-2: #c6cce0;
+  --muted: #8d95b0;
+  --line: #212736;
+  --line-strong: #2e3648;
+
+  --accent: #fbbf24;
+
+  --gradient-soft: linear-gradient(135deg, rgba(52, 211, 153, .14), rgba(34, 211, 238, .06));
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .45);
+  --shadow-md: 0 16px 36px -16px rgba(0, 0, 0, .7);
+  --shadow-lg: 0 40px 80px -32px rgba(0, 0, 0, .8);
+  --ring: 0 0 0 4px rgba(52, 211, 153, .28);
+}
+
+/* 02. RESET & BASE ======================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 400;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color var(--t), color var(--t);
+}
+
+img,
+svg,
+video { display: block; max-width: 100%; height: auto; }
+
+button,
+input,
+select,
+textarea { font: inherit; color: inherit; }
+
+button { cursor: pointer; background: none; border: 0; }
+
+a { color: inherit; text-decoration: none; }
+
+ul[role="list"],
+ol[role="list"] { list-style: none; padding: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--brand-contrast);
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: 16px;
+  z-index: 200;
+  padding: .75rem 1.25rem;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  transition: inset-block-start var(--t-fast);
+}
+.skip-link:focus { inset-block-start: 16px; }
+
+/* 03. TYPOGRAPHY ========================================================== */
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: 0;          /* never letter-space Arabic: it breaks joins */
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); line-height: 1.24; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-md); font-weight: 700; }
+
+p { color: var(--ink-2); }
+
+strong { font-weight: 700; color: var(--ink); }
+
+.lead {
+  font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem);
+  line-height: 1.9;
+  color: var(--ink-2);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+  padding: .55rem .9rem .6rem;
+  border-radius: var(--r-pill);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.text-gradient {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 04. LAYOUT HELPERS ====================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow { max-width: 820px; }
+
+.section { padding-block: var(--section-y); position: relative; }
+
+.section--soft { background: var(--bg-soft); }
+
+.section--tight { padding-block: clamp(2.5rem, 5vw, 4rem); }
+
+.grid { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); }
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 05. BUTTONS, BADGES, FORM CONTROLS ====================================== */
+
+.btn {
+  --btn-bg: var(--brand);
+  --btn-fg: var(--brand-contrast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .9rem 1.6rem 1rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-fast), box-shadow var(--t), background-color var(--t), color var(--t), border-color var(--t);
+  white-space: nowrap;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn:active { transform: translateY(0); }
+
+.btn--primary {
+  background-image: var(--gradient);
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--brand) 70%, transparent);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+.btn--ghost:hover { border-color: var(--brand); color: var(--brand); box-shadow: none; }
+
+.btn--light {
+  background: #ffffff;
+  color: #0c1023;
+  box-shadow: var(--shadow-md);
+}
+
+.btn--outline-light {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, .4);
+  box-shadow: none;
+}
+.btn--outline-light:hover { background: rgba(255, 255, 255, .12); }
+
+.btn--sm { padding: .6rem 1.15rem .7rem; font-size: var(--fs-xs); }
+.btn--lg { padding: 1.05rem 2rem 1.15rem; font-size: var(--fs-md); }
+.btn--block { width: 100%; }
+
+.btn__icon { flex: none; width: 18px; height: 18px; transition: transform var(--t); }
+.btn:hover .btn__icon { transform: translateX(-4px); }
+html[dir="ltr"] .btn:hover .btn__icon { transform: translateX(4px); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .75rem .4rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+.badge--accent { background: color-mix(in srgb, var(--accent) 14%, transparent); color: color-mix(in srgb, var(--accent) 70%, var(--ink)); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+
+/* Form controls */
+.field { display: grid; gap: .45rem; }
+.field > label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+.field .hint { font-size: var(--fs-xs); color: var(--muted); }
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: .85rem 1.1rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), background-color var(--t);
+}
+
+.input::placeholder,
+.textarea::placeholder { color: color-mix(in srgb, var(--muted) 80%, transparent); }
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: var(--ring);
+}
+
+.textarea { min-height: 140px; resize: vertical; }
+
+.field.has-error .input,
+.field.has-error .textarea { border-color: #e0483d; }
+.field.has-error .input:focus,
+.field.has-error .textarea:focus { box-shadow: 0 0 0 4px rgba(224, 72, 61, .18); }
+
+.error-msg {
+  display: none;
+  font-size: var(--fs-xs);
+  color: #d63c30;
+}
+.field.has-error .error-msg { display: block; }
+[data-theme="dark"] .error-msg { color: #ff8a80; }
+
+.form-note {
+  display: flex;
+  gap: .6rem;
+  align-items: flex-start;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.form-success {
+  display: none;
+  align-items: center;
+  gap: .6rem;
+  padding: .9rem 1.1rem;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, #16a34a 12%, transparent);
+  border: 1px solid color-mix(in srgb, #16a34a 35%, transparent);
+  color: color-mix(in srgb, #15803d 85%, var(--ink));
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.form-success.is-visible { display: flex; }
+[data-theme="dark"] .form-success { color: #6ee7b7; }
+
+/* 06. HEADER & NAVIGATION ================================================= */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-block-end: 1px solid transparent;
+  transition: border-color var(--t), background-color var(--t), box-shadow var(--t);
+}
+
+.site-header.is-stuck {
+  border-block-end-color: var(--line);
+  box-shadow: 0 1px 24px rgba(12, 16, 35, .06);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  min-height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--ink);
+  flex: none;
+}
+
+.brand__mark { width: 40px; height: 40px; flex: none; }
+.brand__name { line-height: 1; }
+.brand__name small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: .625rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-block-start: .25rem;
+  letter-spacing: .08em;
+}
+
+.nav { margin-inline-start: auto; }
+
+.nav__cta { display: none; }
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 1.8vw, 1.9rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-block;
+  padding: .5rem .25rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color var(--t-fast);
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: .25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--t);
+}
+.nav__link:hover,
+.nav__link[aria-current="page"] { color: var(--ink); }
+.nav__link:hover::after,
+.nav__link[aria-current="page"]::after { transform: scaleX(1); }
+html[dir="ltr"] .nav__link::after { transform-origin: left; }
+
+.header__actions { display: flex; align-items: center; gap: .5rem; flex: none; }
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: color var(--t-fast), border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
+}
+.icon-btn:hover { color: var(--brand); border-color: var(--brand); transform: translateY(-1px); }
+.icon-btn svg { width: 19px; height: 19px; }
+
+.theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+
+.nav-toggle { display: none; }
+
+/* Mobile drawer */
+@media (max-width: 1023px) {
+  .nav {
+    position: fixed;
+    inset-block-start: var(--header-h);
+    inset-inline: 0;
+    margin: 0;
+    padding: 1.25rem var(--gutter) 2rem;
+    background: var(--bg);
+    border-block-end: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--t), transform var(--t), visibility var(--t);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+  }
+  .nav.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav__item { border-block-end: 1px solid var(--line); }
+  .nav__item:last-child { border-block-end: 0; }
+  .nav__link { display: block; padding: 1rem .25rem; font-size: var(--fs-md); }
+  .nav__link::after { display: none; }
+  .nav__cta { display: block; margin-block-start: 1.25rem; }
+  .nav__cta .btn { width: 100%; }
+  .nav-toggle { display: inline-grid; }
+  .header__actions .btn--primary { display: none; }
+}
+
+/* 07. HERO ================================================================ */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(3.5rem, 7vw, 7rem);
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 130%;
+  z-index: -2;
+  background:
+    radial-gradient(60% 55% at 78% 12%, color-mix(in srgb, var(--brand) 16%, transparent) 0%, transparent 62%),
+    radial-gradient(45% 45% at 12% 30%, color-mix(in srgb, var(--brand-2) 12%, transparent) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to left, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(70% 60% at 50% 20%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 20%, #000 0%, transparent 78%);
+  opacity: .55;
+  pointer-events: none;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.hero__copy { max-width: 46ch; }
+.hero__copy .eyebrow { margin-block-end: 1.25rem; }
+.hero h1 { margin-block-end: 1.25rem; }
+.hero .lead { margin-block-end: 2rem; }
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-block-end: 2.25rem;
+}
+
+.hero__proof {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.avatars { display: flex; }
+.avatars img {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  margin-inline-start: -12px;
+  background: var(--surface-2);
+}
+.avatars img:first-child { margin-inline-start: 0; }
+
+.hero__proof p {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+.hero__proof strong { color: var(--ink); font-size: var(--fs-sm); }
+
+/* Hero visual: a layered product mock, no raster assets required */
+.hero-visual {
+  position: relative;
+  min-height: 460px;
+  display: grid;
+  place-items: center;
+}
+
+.hv-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.hv-card--main {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 1.25rem;
+  transform: rotate(-1.5deg);
+}
+
+.hv-head {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-block-end: .9rem;
+  margin-block-end: 1rem;
+  border-block-end: 1px solid var(--line);
+}
+.hv-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+.hv-dot:first-child { background: color-mix(in srgb, var(--brand) 70%, transparent); }
+.hv-title {
+  margin-inline-start: auto;
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+.hv-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-block-end: 1rem; }
+.hv-kpi {
+  padding: .7rem .75rem;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  text-align: center;
+}
+.hv-kpi span { display: block; font-size: .625rem; color: var(--muted); }
+.hv-kpi strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hv-chart { width: 100%; height: auto; border-radius: var(--r-sm); overflow: hidden; }
+
+/* The chart follows the active theme instead of hard-coded brand colours */
+.hv-grid { stroke: var(--line); }
+.hv-dot-end { stroke: var(--brand); }
+#area stop:first-of-type { stop-color: var(--brand); }
+#line stop:nth-of-type(1) { stop-color: var(--brand); }
+#line stop:nth-of-type(2) { stop-color: var(--brand-2); }
+
+.hv-card--float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .8rem 1rem;
+  border-radius: var(--r-md);
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--ink);
+  animation: float 7s var(--ease) infinite;
+}
+
+.hv-card--stat {
+  inset-block-start: 6%;
+  inset-inline-start: -4%;
+  animation-delay: -2s;
+}
+.hv-card--rate {
+  inset-block-end: 8%;
+  inset-inline-end: -3%;
+}
+
+.hv-ico {
+  display: grid;
+  place-items: center;
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  flex: none;
+}
+.hv-ico svg { width: 17px; height: 17px; }
+.hv-card--float small { display: block; font-weight: 500; color: var(--muted); font-size: .625rem; }
+.hv-stars { color: var(--accent); letter-spacing: 2px; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* 08. LOGO STRIP ========================================================== */
+
+.logos {
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.logos__inner {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.logos__label {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+
+.logos__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1rem, 4vw, 3rem);
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.logos__item {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  opacity: .8;
+  transition: opacity var(--t), color var(--t);
+}
+.logos__item:hover { opacity: 1; color: var(--ink); }
+.logos__item svg { width: 24px; height: 24px; flex: none; }
+
+/* 09. SECTION HEADERS ===================================================== */
+
+.section-head {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 640px;
+  margin-block-end: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+.section-head p { margin: 0; }
+
+.section-head--split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: none;
+  flex-wrap: wrap;
+}
+.section-head--split > div { max-width: 620px; display: grid; justify-items: start; gap: 1rem; }
+
+/* 10. SERVICES ============================================================ */
+
+.services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.service {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+  overflow: hidden;
+}
+
+.service::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--t-slow);
+}
+
+.service:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: transparent; }
+.service:hover::after { transform: scaleX(1); }
+
+.service__icon {
+  display: grid;
+  place-items: center;
+  width: 54px; height: 54px;
+  border-radius: var(--r-md);
+  background: var(--gradient-soft);
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
+  margin-block-end: .25rem;
+  transition: background var(--t), color var(--t), transform var(--t);
+}
+.service__icon svg { width: 26px; height: 26px; }
+.service:hover .service__icon { transform: scale(1.05) rotate(-4deg); }
+
+.service h3 { font-size: 1.3rem; }
+.service p { font-size: var(--fs-sm); margin: 0; }
+
+.service__link {
+  margin-block-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--brand);
+  padding-block-start: .5rem;
+}
+.service__link svg { width: 16px; height: 16px; transition: transform var(--t); }
+.service:hover .service__link svg { transform: translateX(-4px); }
+html[dir="ltr"] .service:hover .service__link svg { transform: translateX(4px); }
+
+/* 11. WORK ================================================================ */
+
+.work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.work-card {
+  position: relative;
+  display: block;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: transform var(--t), box-shadow var(--t);
+}
+.work-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+.work-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.work-card__media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow);
+}
+.work-card:hover .work-card__media img { transform: scale(1.04); }
+
+.work-card__tag {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 2;
+  padding: .35rem .8rem .45rem;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: .6875rem;
+  font-weight: 600;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.work-card__body {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.35rem 1.25rem;
+}
+.work-card__body h3 { font-size: 1.15rem; margin: 0; }
+.work-card__body p { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
+.work-card__arrow {
+  margin-inline-start: auto;
+  display: grid;
+  place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  flex: none;
+  transition: background var(--t), color var(--t);
+}
+.work-card:hover .work-card__arrow { background: var(--brand); color: var(--brand-contrast); }
+.work-card__arrow svg { width: 17px; height: 17px; }
+
+/* 12. STATS =============================================================== */
+
+.stats {
+  position: relative;
+  background: var(--bg-deep);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.stats::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(50% 80% at 85% 10%, rgba(124, 58, 237, .35), transparent 60%),
+    radial-gradient(45% 70% at 10% 90%, rgba(79, 70, 229, .3), transparent 60%);
+  pointer-events: none;
+}
+
+.stats__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.stat { text-align: center; }
+.stat__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #ffffff 30%, rgba(255, 255, 255, .6));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.stat__label {
+  display: block;
+  margin-block-start: .5rem;
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, .72);
+}
+
+/* 13. PROCESS ============================================================= */
+
+.process__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+  counter-reset: step;
+  position: relative;
+}
+
+.process__grid::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 27px;
+  inset-inline: 6%;
+  height: 2px;
+  background: repeating-linear-gradient(to left, var(--line-strong) 0 8px, transparent 8px 16px);
+  z-index: 0;
+}
+html[dir="ltr"] .process__grid::before {
+  background: repeating-linear-gradient(to right, var(--line-strong) 0 8px, transparent 8px 16px);
+}
+
+.step { position: relative; z-index: 1; }
+.step__num {
+  display: grid;
+  place-items: center;
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--brand);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-block-end: 1.1rem;
+  box-shadow: var(--shadow-xs);
+  transition: background var(--t), color var(--t), border-color var(--t), transform var(--t);
+}
+.step:hover .step__num { background: var(--gradient); color: var(--brand-contrast); border-color: transparent; transform: scale(1.06); }
+.step h3 { font-size: 1.15rem; margin-block-end: .4rem; }
+.step p { font-size: var(--fs-sm); margin: 0; }
+
+/* 14. TESTIMONIALS ======================================================== */
+
+.testimonials__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.quote-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  transition: transform var(--t), box-shadow var(--t);
+}
+.quote-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.quote-card__stars { display: flex; gap: .2rem; color: var(--accent); }
+.quote-card__stars svg { width: 16px; height: 16px; }
+
+.quote-card blockquote {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.quote-card__person {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-block-start: auto;
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--line);
+}
+.quote-card__person img {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--surface-2);
+}
+.quote-card__person strong { display: block; font-size: var(--fs-sm); color: var(--ink); line-height: 1.4; }
+.quote-card__person span { display: block; font-size: var(--fs-xs); color: var(--muted); }
+
+/* 15. PRICING ============================================================= */
+
+.pricing__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .3rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  margin-block-start: .5rem;
+}
+
+.pricing__toggle button {
+  padding: .5rem 1.1rem .6rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--muted);
+  transition: color var(--t-fast), background-color var(--t-fast), box-shadow var(--t-fast);
+}
+.pricing__toggle button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  align-items: stretch;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.75rem, 3vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+}
+.plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.plan--featured {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--gradient) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-8px);
+}
+.plan--featured:hover { transform: translateY(-12px); }
+
+.plan__flag {
+  position: absolute;
+  inset-block-start: -13px;
+  inset-inline-end: clamp(1.75rem, 3vw, 2.25rem);
+  padding: .3rem .85rem .4rem;
+  border-radius: var(--r-pill);
+  background: var(--gradient);
+  color: var(--brand-contrast);
+  font-size: .6875rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.plan__name { font-size: 1.2rem; margin: 0; }
+.plan__desc { font-size: var(--fs-sm); color: var(--muted); margin: 0; min-height: 3.2em; }
+
+.plan__price {
+  display: flex;
+  align-items: baseline;
+  gap: .4rem;
+  flex-wrap: wrap;
+  padding-block: .25rem .5rem;
+  border-block-end: 1px dashed var(--line-strong);
+}
+.plan__amount {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.plan__currency { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); }
+.plan__period { font-size: var(--fs-xs); color: var(--muted); }
+.plan__save { font-size: var(--fs-xs); color: var(--brand); font-weight: 600; display: none; }
+.plan__save.is-visible { display: inline; }
+
+.plan__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .7rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.plan__features li { display: flex; gap: .6rem; align-items: flex-start; }
+.plan__features svg {
+  flex: none;
+  width: 18px; height: 18px;
+  margin-block-start: .35rem;
+  color: var(--brand);
+}
+.plan__features li.is-muted { color: var(--muted); }
+.plan__features li.is-muted svg { color: var(--line-strong); }
+
+.plan .btn { margin-block-start: auto; }
+
+/* Comparison table (pricing page) */
+.compare {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.compare caption { text-align: start; padding-block-end: 1rem; color: var(--muted); font-size: var(--fs-xs); }
+.compare th,
+.compare td { padding: 1rem 1.25rem; text-align: start; border-block-end: 1px solid var(--line); }
+.compare thead th {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.compare tbody tr:last-child td { border-block-end: 0; }
+.compare tbody th { font-weight: 500; color: var(--ink-2); }
+.compare td { color: var(--ink-2); }
+.compare .yes { color: var(--brand); font-weight: 700; }
+.compare .no { color: var(--muted); }
+.compare tbody tr:hover td,
+.compare tbody tr:hover th { background: color-mix(in srgb, var(--brand) 5%, transparent); }
+
+.table-scroll { overflow-x: auto; border-radius: var(--r-lg); }
+
+/* 16. FAQ ================================================================= */
+
+.faq__layout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.faq__list { display: grid; gap: .75rem; }
+
+.faq__item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: border-color var(--t), box-shadow var(--t);
+}
+.faq__item.is-open { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); box-shadow: var(--shadow-sm); }
+
+.faq__q {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.1rem 1.35rem;
+  text-align: start;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.faq__icon {
+  flex: none;
+  margin-inline-start: auto;
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  transition: transform var(--t), background var(--t), color var(--t);
+}
+.faq__icon svg { width: 14px; height: 14px; }
+.faq__item.is-open .faq__icon { transform: rotate(180deg); background: var(--brand); color: var(--brand-contrast); }
+
+.faq__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--t);
+}
+.faq__item.is-open .faq__a { grid-template-rows: 1fr; }
+.faq__a > div { overflow: hidden; }
+.faq__a p {
+  margin: 0;
+  padding: 0 1.35rem 1.35rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+/* 17. CTA BAND ============================================================ */
+
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient);
+  color: #ffffff;
+  border-radius: var(--r-xl);
+  padding: clamp(2.25rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.cta-band::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -60%;
+  inset-inline-start: -10%;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .22), transparent 65%);
+  pointer-events: none;
+}
+
+.cta-band h2 { color: #ffffff; margin-block-end: .75rem; }
+.cta-band p { color: rgba(255, 255, 255, .86); margin: 0; max-width: 52ch; }
+.cta-band__actions { display: flex; gap: .75rem; flex-wrap: wrap; position: relative; }
+
+/* 18. CONTACT ============================================================= */
+
+.contact__layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.contact__info { display: grid; gap: 1rem; }
+
+.info-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition: border-color var(--t), transform var(--t);
+}
+.info-card:hover { border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); transform: translateY(-2px); }
+.info-card__ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border-radius: var(--r-sm);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.info-card__ico svg { width: 20px; height: 20px; }
+.info-card strong { display: block; font-size: var(--fs-sm); color: var(--ink); }
+.info-card span { display: block; font-size: var(--fs-sm); color: var(--muted); }
+.info-card a { color: var(--ink-2); }
+.info-card a:hover { color: var(--brand); }
+
+.contact__form {
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+
+/* 19. FOOTER ============================================================== */
+
+.site-footer {
+  background: var(--bg-soft);
+  border-block-start: 1px solid var(--line);
+  padding-block: clamp(3rem, 6vw, 5rem) 0;
+  font-size: var(--fs-sm);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 3rem);
+  padding-block-end: clamp(2rem, 4vw, 3rem);
+}
+
+.footer__about p { color: var(--muted); max-width: 34ch; margin-block: 1rem 1.5rem; }
+
+.socials { display: flex; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  transition: color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+.socials a:hover { color: var(--brand); border-color: var(--brand); transform: translateY(-2px); }
+.socials svg { width: 17px; height: 17px; }
+
+.footer__col h3 {
+  font-size: var(--fs-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-block-end: 1rem;
+  color: var(--ink);
+}
+.footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+.footer__col a { color: var(--muted); transition: color var(--t-fast), padding-inline-start var(--t-fast); }
+.footer__col a:hover { color: var(--brand); }
+
+.newsletter { display: grid; gap: .6rem; }
+.newsletter__row { display: flex; gap: .5rem; }
+.newsletter .input { padding-block: .7rem; }
+.newsletter .btn { flex: none; padding-inline: 1.1rem; }
+.newsletter .hint { font-size: var(--fs-xs); color: var(--muted); }
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.footer__bottom ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.footer__bottom a:hover { color: var(--brand); }
+
+/* 20. UTILITIES & MOTION ================================================== */
+
+.to-top {
+  position: fixed;
+  inset-block-end: 24px;
+  inset-inline-end: 24px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--t), transform var(--t), visibility var(--t);
+}
+.to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.to-top svg { width: 18px; height: 18px; }
+
+/* Scroll reveal — JS adds .is-visible; without JS everything stays visible */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: .08s; }
+.reveal[data-delay="2"] { transition-delay: .16s; }
+.reveal[data-delay="3"] { transition-delay: .24s; }
+.reveal[data-delay="4"] { transition-delay: .32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* 21. INNER PAGES ========================================================= */
+
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4.5rem);
+  border-block-end: 1px solid var(--line);
+  background: var(--bg-soft);
+  text-align: center;
+}
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10% auto -10%;
+  height: 150%;
+  background: radial-gradient(50% 60% at 50% 20%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.page-hero .container { position: relative; display: grid; justify-items: center; gap: 1rem; }
+.page-hero h1 { font-size: clamp(2rem, 1.4rem + 2.8vw, 3.4rem); max-width: 22ch; }
+.page-hero p { max-width: 60ch; margin: 0; }
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.breadcrumb a:hover { color: var(--brand); }
+.breadcrumb li:not(:last-child)::after { content: "/"; margin-inline-start: .5rem; color: var(--line-strong); }
+
+/* Story / two column text */
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.split__media {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 4 / 3;
+}
+.split__media img { width: 100%; height: 100%; object-fit: cover; }
+.split h2 { margin-block-end: 1rem; }
+.split p + p { margin-block-start: 1rem; }
+
+/* Values */
+.value-card {
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  display: grid;
+  gap: .75rem;
+  transition: transform var(--t), box-shadow var(--t);
+}
+.value-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.value-card__ico {
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  border-radius: var(--r-sm);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.value-card__ico svg { width: 22px; height: 22px; }
+.value-card h3 { font-size: 1.2rem; margin: 0; }
+.value-card p { font-size: var(--fs-sm); margin: 0; }
+
+/* Timeline */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding-inline-start: 1.5rem;
+  border-inline-start: 2px solid var(--line);
+  list-style: none;
+  margin: 0;
+}
+.timeline li { position: relative; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: .55rem;
+  inset-inline-start: calc(-1.5rem - 7px);
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--brand);
+}
+.timeline__year {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  color: var(--brand);
+  margin-block-end: .2rem;
+}
+.timeline h3 { font-size: 1.1rem; margin: 0 0 .3rem; }
+.timeline p { font-size: var(--fs-sm); margin: 0; }
+
+/* Team */
+.team-card { text-align: center; display: grid; gap: .75rem; justify-items: center; }
+.team-card img {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--surface);
+  box-shadow: var(--shadow-md);
+  background: var(--surface-2);
+}
+.team-card h3 { font-size: 1.1rem; margin: 0; }
+.team-card span { font-size: var(--fs-xs); color: var(--muted); }
+
+/* 22. RESPONSIVE ========================================================== */
+
+@media (max-width: 1100px) {
+  .hero__grid { grid-template-columns: 1fr; gap: 3rem; }
+  .hero__copy { max-width: 62ch; }
+  .hero-visual { min-height: 400px; order: 2; }
+  .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer__about { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  :root { --header-h: 68px; }
+  .pricing__grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+  .plan--featured { transform: none; }
+  .plan--featured:hover { transform: translateY(-4px); }
+  .testimonials__grid { grid-template-columns: 1fr; }
+  .process__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+  .process__grid::before { display: none; }
+  .stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq__layout { grid-template-columns: 1fr; }
+  .contact__layout { grid-template-columns: 1fr; }
+  .cta-band { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .cta-band p { margin-inline: auto; }
+  .cta-band__actions { justify-content: center; }
+  .split { grid-template-columns: 1fr; }
+  .split__media { order: -1; }
+  .work__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .services__grid { grid-template-columns: 1fr; }
+  .grid--2,
+  .grid--3,
+  .grid--4 { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .hv-card--stat { inset-inline-start: 0; inset-block-start: 2%; }
+  .hv-card--rate { inset-inline-end: 0; inset-block-end: 2%; }
+  .hero-visual { min-height: 340px; }
+  .hv-card--main { transform: none; padding: 1rem; }
+  .hv-kpis { grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+  .hv-kpi strong { font-size: .9rem; }
+  .footer__bottom { justify-content: center; text-align: center; }
+  .to-top { inset-block-end: 16px; inset-inline-end: 16px; width: 42px; height: 42px; }
+}
+
+@media (max-width: 380px) {
+  .hv-card--float { display: none; }
+  .hero__proof { gap: .6rem; }
+}
+</style>
+
+<script>
+  /* Runs before paint: keeps the saved theme without a flash of the wrong one. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q === 'dark' || q === 'light') ? q : localStorage.getItem('sanad-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
+
+<!-- ICON SPRITE (inline, no icon font, no external request) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.5 6.5 0 009.8 9.8z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 006.5 6.5L17 13l4 1.5v3a2 2 0 01-2.2 2A17 17 0 014.5 5.2 2 2 0 016.5 3z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.8 2.8 0 10-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8L4 12l4.5 4"/><path d="M15.5 8L20 12l-4.5 4"/><path d="M13 5l-2 14"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 110-18c5 0 8 3 8 6.5S17.5 15 15 15h-1.5a1.8 1.8 0 00-1.3 3c.6.7.2 3-2.2 3z"/><circle cx="8" cy="10" r="1.1" fill="currentColor"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/><circle cx="16" cy="10" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a2 2 0 002 2h2l8 4V4L8 8H6a2 2 0 00-2 2z"/><path d="M19 9a4 4 0 010 6"/></symbol>
+  <symbol id="i-support" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 1116 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="2"/><rect x="17.5" y="13" width="4" height="6" rx="2"/><path d="M20 19a4 4 0 01-4 3h-2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0112.4 0"/><path d="M16.5 5.2a3.4 3.4 0 010 6.4"/><path d="M18 20a6.4 6.4 0 00-2-4.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5l11 6.5-11 6.5z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3l-8.5 12.5"/></symbol>
+  <symbol id="i-x-social" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.6L21.5 21h-5.3l-4.1-5.4L7.2 21H4l7-8L2.8 3H8l3.8 5zM16 19.2h1.6L7.9 4.7H6.2z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8.8H3.3V21h3.2zM4.9 3a1.9 1.9 0 100 3.8A1.9 1.9 0 004.9 3zM20.7 21h-3.2v-6.4c0-1.6-.6-2.6-2-2.6-1.1 0-1.7.7-2 1.4-.1.3-.1.6-.1 1V21H10s.1-11 0-12.2h3.3v1.7c.4-.7 1.3-1.7 3.1-1.7 2.2 0 3.9 1.5 3.9 4.6z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12 31 31 0 002 15.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1A31 31 0 0022.4 12 31 31 0 0022 8.2zM10 15V9l5.2 3z"/></symbol>
+</svg>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container header__inner">
+    <a class="brand" href="index.html" aria-label="سند، الصفحة الرئيسية">
+      <img class="brand__mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTYW5hZCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRmNDZlNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdjM2FlZCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9InVybCgjbGcpIi8+CiAgPHJlY3QgeD0iMTEiIHk9IjI2IiB3aWR0aD0iNiIgaGVpZ2h0PSIxMSIgcng9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii41NSIvPgogIDxyZWN0IHg9IjIxIiB5PSIxOSIgd2lkdGg9IjYiIGhlaWdodD0iMTgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPgogIDxyZWN0IHg9IjMxIiB5PSIxMiIgd2lkdGg9IjYiIGhlaWdodD0iMjUiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMzQiIGN5PSI4LjUiIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkiLz4KPC9zdmc+Cg==" alt="" width="40" height="40">
+      <span class="brand__name">سند<small>SANAD STUDIO</small></span>
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="التنقل الرئيسي">
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link" href="index.html" aria-current="page">الرئيسية</a></li>
+        <li class="nav__item"><a class="nav__link" href="#services">خدماتنا</a></li>
+        <li class="nav__item"><a class="nav__link" href="#work">أعمالنا</a></li>
+        <li class="nav__item"><a class="nav__link" href="pricing.html">الأسعار</a></li>
+        <li class="nav__item"><a class="nav__link" href="about.html">عن الشركة</a></li>
+        <li class="nav__item"><a class="nav__link" href="#contact">تواصل معنا</a></li>
+        <li class="nav__item nav__cta"><a class="btn btn--primary" href="#contact">احجز استشارة</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="التبديل إلى الوضع الداكن">
+        <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button>
+      <a class="btn btn--primary btn--sm" href="#contact">احجز استشارة</a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="فتح القائمة">
+        <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">شريكك الرقمي من الفكرة إلى الإطلاق</span>
+        <h1>نبني منتجات رقمية <span class="text-gradient">تُقاس بالنتائج</span></h1>
+        <p class="lead">فريق واحد للاستراتيجية والتصميم والتطوير والتسويق. نعمل معك خطوة بخطوة حتى يصبح منتجك جاهزاً للسوق، ويعمل ويبيع.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#contact">
+            ابدأ مشروعك
+            <svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#work">
+            <svg class="btn__icon" aria-hidden="true"><use href="#i-play"></use></svg>
+            شاهد أعمالنا
+          </a>
+        </div>
+        <div class="hero__proof">
+          <div class="avatars" aria-hidden="true">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLYtdmI2LHYqSDYtNiu2LXZitipINio2K/ZitmE2KkiPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2MzYWVkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNhKSIvPgogIDxwYXRoIGQ9Ik0zOCA0NmMwLTE2IDEwLTI2IDIyLTI2czIyIDEwIDIyIDI2YzAgNC0yIDYtNCA0LTQtNC0xMC04LTE4LThzLTE0IDQtMTggOGMtMiAyLTQgMC00LTR6IiBmaWxsPSIjMGMxMDIzIiBvcGFjaXR5PSIuNTUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjUwIiByPSIyMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjkyIi8+CiAgPHBhdGggZD0iTTIyIDEyMGMwLTIxIDE3LTM0IDM4LTM0czM4IDEzIDM4IDM0eiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjkyIi8+Cjwvc3ZnPgo=" alt="" width="40" height="40" loading="lazy">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLYtdmI2LHYqSDYtNiu2LXZitipINio2K/ZitmE2KkiPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGU3NDkwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjJkM2VlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNhKSIvPgogIDxwYXRoIGQ9Ik00MCA0NGMwLTE0IDktMjQgMjAtMjRzMjAgMTAgMjAgMjRjMCA1LTMgNy01IDMtMy01LTgtOS0xNS05cy0xMiA0LTE1IDljLTIgNC01IDItNS0zeiIgZmlsbD0iIzBjMTAyMyIgb3BhY2l0eT0iLjQ1Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii45MiIvPgogIDxwYXRoIGQ9Ik0yMiAxMjBjMC0yMSAxNy0zNCAzOC0zNHMzOCAxMyAzOCAzNHoiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii45MiIvPgo8L3N2Zz4K" alt="" width="40" height="40" loading="lazy">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLYtdmI2LHYqSDYtNiu2LXZitipINio2K/ZitmE2KkiPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjQ1MzA5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjU5ZTBiIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNhKSIvPgogIDxwYXRoIGQ9Ik0zNiA1MmMwLTE4IDExLTMwIDI0LTMwczI0IDEyIDI0IDMwYzAgNi0zIDgtNiA0LTUtNi0xMC0xMi0xOC0xMnMtMTMgNi0xOCAxMmMtMyA0LTYgMi02LTR6IiBmaWxsPSIjMGMxMDIzIiBvcGFjaXR5PSIuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNTAiIHI9IjIwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuOTIiLz4KICA8cGF0aCBkPSJNMjIgMTIwYzAtMjEgMTctMzQgMzgtMzRzMzggMTMgMzggMzR6IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuOTIiLz4KPC9zdmc+Cg==" alt="" width="40" height="40" loading="lazy">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLYtdmI2LHYqSDYtNiu2LXZitipINio2K/ZitmE2KkiPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTU4MDNkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGFkZTgwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNhKSIvPgogIDxwYXRoIGQ9Ik00MCA0NmMwLTE1IDktMjYgMjAtMjZzMjAgMTEgMjAgMjZjMCA1LTIgNy01IDMtNC01LTktOS0xNS05cy0xMSA0LTE1IDljLTMgNC01IDItNS0zeiIgZmlsbD0iIzBjMTAyMyIgb3BhY2l0eT0iLjQiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjUwIiByPSIyMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjkyIi8+CiAgPHBhdGggZD0iTTIyIDEyMGMwLTIxIDE3LTM0IDM4LTM0czM4IDEzIDM4IDM0eiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjkyIi8+Cjwvc3ZnPgo=" alt="" width="40" height="40" loading="lazy">
+          </div>
+          <p><strong>+120 مشروعاً منجزاً</strong><br>لعملاء في 9 دول، منذ 2012</p>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-card hv-card--main">
+          <div class="hv-head">
+            <span class="hv-dot"></span><span class="hv-dot"></span><span class="hv-dot"></span>
+            <span class="hv-title">لوحة الأداء · الربع الرابع</span>
+          </div>
+          <div class="hv-kpis">
+            <div class="hv-kpi"><span>الزيارات</span><strong>48.2k</strong></div>
+            <div class="hv-kpi"><span>التحويل</span><strong>6.4%</strong></div>
+            <div class="hv-kpi"><span>النمو</span><strong>+31%</strong></div>
+          </div>
+          <svg class="hv-chart" viewBox="0 0 400 170" role="presentation">
+            <defs>
+              <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4f46e5" stop-opacity=".28"/>
+                <stop offset="1" stop-color="#4f46e5" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <g class="hv-grid" stroke-width="1">
+              <line x1="0" y1="40" x2="400" y2="40"/><line x1="0" y1="80" x2="400" y2="80"/><line x1="0" y1="120" x2="400" y2="120"/>
+            </g>
+            <path d="M0 140 L50 118 L100 126 L150 92 L200 100 L250 64 L300 74 L350 40 L400 28 L400 170 L0 170 Z" fill="url(#area)"/>
+            <path d="M0 140 L50 118 L100 126 L150 92 L200 100 L250 64 L300 74 L350 40 L400 28" fill="none" stroke="url(#line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="hv-dot-end" cx="400" cy="28" r="5" fill="#fff" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <div class="hv-card hv-card--float hv-card--stat">
+          <span class="hv-ico"><svg aria-hidden="true"><use href="#i-bolt"></use></svg></span>
+          <span>+38% معدل التحويل<small>خلال 90 يوماً</small></span>
+        </div>
+
+        <div class="hv-card hv-card--float hv-card--rate">
+          <span class="hv-ico"><svg aria-hidden="true"><use href="#i-star"></use></svg></span>
+          <span>4.9 من 5<small>تقييم 87 عميلاً</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT LOGOS -->
+  <section class="logos" aria-label="عملاء نفتخر بهم">
+    <div class="container logos__inner">
+      <p class="logos__label">شركاء وثقوا بنا في تنفيذ منتجاتهم الرقمية</p>
+      <ul class="logos__row" role="list">
+        <li class="logos__item"><svg aria-hidden="true"><use href="#i-target"></use></svg>رواق</li>
+        <li class="logos__item"><svg aria-hidden="true"><use href="#i-layers"></use></svg>بيت القهوة</li>
+        <li class="logos__item"><svg aria-hidden="true"><use href="#i-shield"></use></svg>نبض</li>
+        <li class="logos__item"><svg aria-hidden="true"><use href="#i-bolt"></use></svg>أثر</li>
+        <li class="logos__item"><svg aria-hidden="true"><use href="#i-compass"></use></svg>مدار</li>
+        <li class="logos__item"><svg aria-hidden="true"><use href="#i-users"></use></svg>نماء</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">خدماتنا</span>
+        <h2>كل ما تحتاجه لبناء حضور رقمي يعمل لصالحك</h2>
+        <p class="lead">ست خدمات مترابطة، تُنفَّذ كوحدة واحدة أو تُختار منها ما يناسب مرحلتك الحالية.</p>
+      </div>
+
+      <div class="grid grid--3 services__grid">
+        <article class="service reveal" data-delay="1">
+          <span class="service__icon"><svg aria-hidden="true"><use href="#i-compass"></use></svg></span>
+          <h3>استراتيجية رقمية</h3>
+          <p>نرسم خارطة الطريق قبل أول سطر تصميم: تحليل السوق والمنافسين، تحديد الجمهور، وترتيب الأولويات حسب الأثر.</p>
+          <a class="service__link" href="#contact">اعرف المزيد <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </article>
+
+        <article class="service reveal" data-delay="2">
+          <span class="service__icon"><svg aria-hidden="true"><use href="#i-pen"></use></svg></span>
+          <h3>تصميم الواجهات والتجربة</h3>
+          <p>واجهات عربية أصيلة، مبنية على بحث حقيقي واختبار مع المستخدمين، وتعمل بسلاسة على كل مقاس شاشة.</p>
+          <a class="service__link" href="#contact">اعرف المزيد <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </article>
+
+        <article class="service reveal" data-delay="3">
+          <span class="service__icon"><svg aria-hidden="true"><use href="#i-code"></use></svg></span>
+          <h3>تطوير المواقع والمتاجر</h3>
+          <p>كود نظيف وسريع، متوافق مع محركات البحث، ومهيّأ للتوسع من أول يوم دون إعادة بناء لاحقاً.</p>
+          <a class="service__link" href="#contact">اعرف المزيد <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </article>
+
+        <article class="service reveal" data-delay="1">
+          <span class="service__icon"><svg aria-hidden="true"><use href="#i-palette"></use></svg></span>
+          <h3>الهوية البصرية</h3>
+          <p>شعار ونظام بصري متكامل: ألوان، خطوط، وقواعد استخدام تجعل علامتك متسقة في كل نقطة تواصل.</p>
+          <a class="service__link" href="#contact">اعرف المزيد <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </article>
+
+        <article class="service reveal" data-delay="2">
+          <span class="service__icon"><svg aria-hidden="true"><use href="#i-megaphone"></use></svg></span>
+          <h3>التسويق والحملات</h3>
+          <p>محتوى وحملات مدفوعة تصل للجمهور المناسب، بأقل تكلفة اكتساب ممكنة، مع تقارير شهرية واضحة.</p>
+          <a class="service__link" href="#contact">اعرف المزيد <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </article>
+
+        <article class="service reveal" data-delay="3">
+          <span class="service__icon"><svg aria-hidden="true"><use href="#i-support"></use></svg></span>
+          <h3>الدعم والتحسين المستمر</h3>
+          <p>بعد الإطلاق نبقى معك: متابعة الأداء، إصلاح المشكلات، وتحسينات مبنية على الأرقام لا على التخمين.</p>
+          <a class="service__link" href="#contact">اعرف المزيد <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section section--soft" id="work">
+    <div class="container">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <span class="eyebrow">أعمال مختارة</span>
+          <h2>مشاريع نفتخر بما حققته، لا بشكلها فقط</h2>
+          <p class="lead">عيّنة من المشاريع الأخيرة، مع النتيجة التي تحققت بعد الإطلاق.</p>
+        </div>
+        <a class="btn btn--ghost" href="#contact">اطلب ملف الأعمال الكامل <svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+
+      <div class="grid work__grid">
+        <a class="work-card reveal" href="#work" data-delay="1">
+          <div class="work-card__media">
+            <span class="work-card__tag">تعليم</span>
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLZhdi52KfZitmG2Kkg2YXYtNix2YjYuSDZhdmG2LXYqSDYqti52YTZitmF2YrYqSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2MzYWVkIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmYWRlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRmNDZlNSIgc3RvcC1vcGFjaXR5PSIuMTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YzNhZWQiIHN0b3Atb3BhY2l0eT0iLjA2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGNsaXBQYXRoIGlkPSJ3aW4iPjxyZWN0IHg9IjYwIiB5PSI4MCIgd2lkdGg9IjY4MCIgaGVpZ2h0PSI0NjAiIHJ4PSIxOCIvPjwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSJ1cmwoI2ZhZGUpIi8+CiAgPGNpcmNsZSBjeD0iNjkwIiBjeT0iMTIwIiByPSIxMjAiIGZpbGw9IiM3YzNhZWQiIG9wYWNpdHk9Ii4xMCIvPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjUyMCIgcj0iMTAwIiBmaWxsPSIjNGY0NmU1IiBvcGFjaXR5PSIuMTAiLz4KICA8cmVjdCB4PSI2MCIgeT0iODAiIHdpZHRoPSI2ODAiIGhlaWdodD0iNDYwIiByeD0iMTgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2U3ZTlmMyIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCN3aW4pIj4KICAgIDxyZWN0IHg9IjYwIiB5PSI4MCIgd2lkdGg9IjY4MCIgaGVpZ2h0PSI0MiIgZmlsbD0iI2Y2ZjdmYiIvPgogICAgPGNpcmNsZSBjeD0iODgiIGN5PSIxMDEiIHI9IjUiIGZpbGw9IiNkNWQ4ZTgiLz48Y2lyY2xlIGN4PSIxMDYiIGN5PSIxMDEiIHI9IjUiIGZpbGw9IiNkNWQ4ZTgiLz48Y2lyY2xlIGN4PSIxMjQiIGN5PSIxMDEiIHI9IjUiIGZpbGw9IiNkNWQ4ZTgiLz4KICAgIDxyZWN0IHg9IjE1MCIgeT0iOTQiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjZTdlOWYzIi8+CiAgICA8cmVjdCB4PSI4OCIgeT0iMTQ2IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMwYzEwMjMiLz4KICAgICAgPHJlY3QgeD0iODgiIHk9IjE4NiIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiNkNWQ4ZTgiLz4KICAgICAgPHJlY3QgeD0iODgiIHk9IjIxMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiNlN2U5ZjMiLz4KICAgICAgPHJlY3QgeD0iODgiIHk9IjI1MiIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIzNCIgcng9IjE3IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICAgIDxyZWN0IHg9IjQyNCIgeT0iMTQ2IiB3aWR0aD0iMjg4IiBoZWlnaHQ9IjE0MCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuOSIvPgogICAgICA8Y2lyY2xlIGN4PSI1NjgiIGN5PSIyMTYiIHI9IjI2IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuOSIvPgogICAgICA8cGF0aCBkPSJNNTYwIDIwNiBMNTgyIDIxNiBMNTYwIDIyNiBaIiBmaWxsPSIjNGY0NmU1Ii8+CiAgICAgIDxyZWN0IHg9Ijg4IiB5PSIzMzAiIHdpZHRoPSIxODgiIGhlaWdodD0iMTIwIiByeD0iMTIiIGZpbGw9IiNmNmY3ZmIiIHN0cm9rZT0iI2U3ZTlmMyIvPgogICAgICA8cmVjdCB4PSI4OCIgeT0iMzU2IiB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIHJ4PSIxMiIgZmlsbD0idXJsKCNnKSIgb3BhY2l0eT0iLjIiLz4KICAgICAgPHJlY3QgeD0iODgiIHk9IjQxNiIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNkNWQ4ZTgiLz4KICAgICAgPHJlY3QgeD0iMzAwIiB5PSIzMzAiIHdpZHRoPSIxODgiIGhlaWdodD0iMTIwIiByeD0iMTIiIGZpbGw9IiNmNmY3ZmIiIHN0cm9rZT0iI2U3ZTlmMyIvPgogICAgICA8cmVjdCB4PSIzMDAiIHk9IjM1NiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMTIiIGZpbGw9InVybCgjZykiIG9wYWNpdHk9Ii4yIi8+CiAgICAgIDxyZWN0IHg9IjMwMCIgeT0iNDE2IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2Q1ZDhlOCIvPgogICAgICA8cmVjdCB4PSI1MTIiIHk9IjMzMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxMiIgZmlsbD0iI2Y2ZjdmYiIgc3Ryb2tlPSIjZTdlOWYzIi8+CiAgICAgIDxyZWN0IHg9IjUxMiIgeT0iMzU2IiB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIHJ4PSIxMiIgZmlsbD0idXJsKCNnKSIgb3BhY2l0eT0iLjIiLz4KICAgICAgPHJlY3QgeD0iNTEyIiB5PSI0MTYiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZDVkOGU4Ii8+CiAgPC9nPgo8L3N2Zz4K" alt="صفحة رئيسية لمنصة تعليمية رقمية" width="800" height="600" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <div>
+              <h3>منصة رواق للتعليم</h3>
+              <p>تصميم وتطوير · زيادة 42% في إتمام الدورات</p>
+            </div>
+            <span class="work-card__arrow"><svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href="#work" data-delay="2">
+          <div class="work-card__media">
+            <span class="work-card__tag">تجارة إلكترونية</span>
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLZhdi52KfZitmG2Kkg2YXYtNix2YjYuSDZhdiq2KzYsSDYpdmE2YPYqtix2YjZhtmKIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiNDUzMDkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNTllMGIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZhZGUiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjQ1MzA5IiBzdG9wLW9wYWNpdHk9Ii4xOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIgc3RvcC1vcGFjaXR5PSIuMDYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8Y2xpcFBhdGggaWQ9IndpbiI+PHJlY3QgeD0iNjAiIHk9IjgwIiB3aWR0aD0iNjgwIiBoZWlnaHQ9IjQ2MCIgcng9IjE4Ii8+PC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjZmFkZSkiLz4KICA8Y2lyY2xlIGN4PSI2OTAiIGN5PSIxMjAiIHI9IjEyMCIgZmlsbD0iI2Y1OWUwYiIgb3BhY2l0eT0iLjEwIi8+CiAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iNTIwIiByPSIxMDAiIGZpbGw9IiNiNDUzMDkiIG9wYWNpdHk9Ii4xMCIvPgogIDxyZWN0IHg9IjYwIiB5PSI4MCIgd2lkdGg9IjY4MCIgaGVpZ2h0PSI0NjAiIHJ4PSIxOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTdlOWYzIi8+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI3dpbikiPgogICAgPHJlY3QgeD0iNjAiIHk9IjgwIiB3aWR0aD0iNjgwIiBoZWlnaHQ9IjQyIiBmaWxsPSIjZjZmN2ZiIi8+CiAgICA8Y2lyY2xlIGN4PSI4OCIgY3k9IjEwMSIgcj0iNSIgZmlsbD0iI2Q1ZDhlOCIvPjxjaXJjbGUgY3g9IjEwNiIgY3k9IjEwMSIgcj0iNSIgZmlsbD0iI2Q1ZDhlOCIvPjxjaXJjbGUgY3g9IjEyNCIgY3k9IjEwMSIgcj0iNSIgZmlsbD0iI2Q1ZDhlOCIvPgogICAgPHJlY3QgeD0iMTUwIiB5PSI5NCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiNlN2U5ZjMiLz4KICAgIDxyZWN0IHg9Ijg4IiB5PSIxNDYiIHdpZHRoPSI2MjAiIGhlaWdodD0iMTIwIiByeD0iMTQiIGZpbGw9InVybCgjZykiIG9wYWNpdHk9Ii45MiIvPgogICAgICA8cmVjdCB4PSIxMjAiIHk9IjE4MiIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIyMiIgcng9IjExIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuOTUiLz4KICAgICAgPHJlY3QgeD0iMTIwIiB5PSIyMTYiIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuNiIvPgogICAgICA8cmVjdCB4PSI4OCIgeT0iMjkyIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE1MCIgcng9IjEyIiBmaWxsPSIjZjZmN2ZiIiBzdHJva2U9IiNlN2U5ZjMiLz4KICAgICAgPHJlY3QgeD0iMTA2IiB5PSIzMTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iNzYiIHJ4PSI4IiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuMjIiLz4KICAgICAgPHJlY3QgeD0iMTA2IiB5PSIzOTgiIHdpZHRoPSI3NiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNkNWQ4ZTgiLz4KICAgICAgPHJlY3QgeD0iMjQ4IiB5PSIyOTIiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9IiNmNmY3ZmIiIHN0cm9rZT0iI2U3ZTlmMyIvPgogICAgICA8cmVjdCB4PSIyNjYiIHk9IjMxMCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSI3NiIgcng9IjgiIGZpbGw9InVybCgjZykiIG9wYWNpdHk9Ii4yMiIvPgogICAgICA8cmVjdCB4PSIyNjYiIHk9IjM5OCIgd2lkdGg9Ijc2IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2Q1ZDhlOCIvPgogICAgICA8cmVjdCB4PSI0MDgiIHk9IjI5MiIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNTAiIHJ4PSIxMiIgZmlsbD0iI2Y2ZjdmYiIgc3Ryb2tlPSIjZTdlOWYzIi8+CiAgICAgIDxyZWN0IHg9IjQyNiIgeT0iMzEwIiB3aWR0aD0iMTA0IiBoZWlnaHQ9Ijc2IiByeD0iOCIgZmlsbD0idXJsKCNnKSIgb3BhY2l0eT0iLjIyIi8+CiAgICAgIDxyZWN0IHg9IjQyNiIgeT0iMzk4IiB3aWR0aD0iNzYiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZDVkOGU4Ii8+CiAgICAgIDxyZWN0IHg9IjU2OCIgeT0iMjkyIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE1MCIgcng9IjEyIiBmaWxsPSIjZjZmN2ZiIiBzdHJva2U9IiNlN2U5ZjMiLz4KICAgICAgPHJlY3QgeD0iNTg2IiB5PSIzMTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iNzYiIHJ4PSI4IiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuMjIiLz4KICAgICAgPHJlY3QgeD0iNTg2IiB5PSIzOTgiIHdpZHRoPSI3NiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNkNWQ4ZTgiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="صفحة متجر إلكتروني للمنتجات" width="800" height="600" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <div>
+              <h3>متجر بيت القهوة</h3>
+              <p>متجر إلكتروني · مضاعفة الطلبات في 6 أشهر</p>
+            </div>
+            <span class="work-card__arrow"><svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href="#work" data-delay="1">
+          <div class="work-card__media">
+            <span class="work-card__tag">صحة</span>
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLZhdi52KfZitmG2Kkg2YXYtNix2YjYuSDYqti32KjZitmCINi12K3ZiiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGU3NDkwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjJkM2VlIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmYWRlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzBlNzQ5MCIgc3RvcC1vcGFjaXR5PSIuMTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMmQzZWUiIHN0b3Atb3BhY2l0eT0iLjA2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGNsaXBQYXRoIGlkPSJ3aW4iPjxyZWN0IHg9IjYwIiB5PSI4MCIgd2lkdGg9IjY4MCIgaGVpZ2h0PSI0NjAiIHJ4PSIxOCIvPjwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSJ1cmwoI2ZhZGUpIi8+CiAgPGNpcmNsZSBjeD0iNjkwIiBjeT0iMTIwIiByPSIxMjAiIGZpbGw9IiMyMmQzZWUiIG9wYWNpdHk9Ii4xMCIvPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjUyMCIgcj0iMTAwIiBmaWxsPSIjMGU3NDkwIiBvcGFjaXR5PSIuMTAiLz4KICA8cmVjdCB4PSI2MCIgeT0iODAiIHdpZHRoPSI2ODAiIGhlaWdodD0iNDYwIiByeD0iMTgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2U3ZTlmMyIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCN3aW4pIj4KICAgIDxyZWN0IHg9IjYwIiB5PSI4MCIgd2lkdGg9IjY4MCIgaGVpZ2h0PSI0MiIgZmlsbD0iI2Y2ZjdmYiIvPgogICAgPGNpcmNsZSBjeD0iODgiIGN5PSIxMDEiIHI9IjUiIGZpbGw9IiNkNWQ4ZTgiLz48Y2lyY2xlIGN4PSIxMDYiIGN5PSIxMDEiIHI9IjUiIGZpbGw9IiNkNWQ4ZTgiLz48Y2lyY2xlIGN4PSIxMjQiIGN5PSIxMDEiIHI9IjUiIGZpbGw9IiNkNWQ4ZTgiLz4KICAgIDxyZWN0IHg9IjE1MCIgeT0iOTQiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjZTdlOWYzIi8+CiAgICA8cmVjdCB4PSI4OCIgeT0iMTQ2IiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMwYzEwMjMiLz4KICAgICAgPHJlY3QgeD0iODgiIHk9IjE5MCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2Y2ZjdmYiIgc3Ryb2tlPSIjZTdlOWYzIi8+CiAgICAgIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjI1MCIgcj0iMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U3ZTlmMyIgc3Ryb2tlLXdpZHRoPSIxMiIvPgogICAgICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNTAiIHI9IjM4IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1kYXNoYXJyYXk9IjE2OCAyNDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDE1MCAyNTApIi8+CiAgICAgIDxyZWN0IHg9IjIwNiIgeT0iMjI2IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjEyIiByeD0iNiIgZmlsbD0iI2Q1ZDhlOCIvPgogICAgICA8cmVjdCB4PSIyMDYiIHk9IjI1MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjEyIiByeD0iNiIgZmlsbD0iI2U3ZTlmMyIvPgogICAgICA8cmVjdCB4PSI4OCIgeT0iMzMwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjEyMCIgcng9IjE0IiBmaWxsPSIjZjZmN2ZiIiBzdHJva2U9IiNlN2U5ZjMiLz4KICAgICAgPHBhdGggZD0iTTExMCA0MjAgTDE1MCAzODAgTDE5MCA0MDIgTDIzMCAzNTAgTDI3MCAzNzIgTDMxMCAzNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgICAgPHJlY3QgeD0iMzc2IiB5PSIxNDYiIHdpZHRoPSIzMzIiIGhlaWdodD0iMzA0IiByeD0iMTYiIGZpbGw9IiMwYzEwMjMiLz4KICAgICAgPHJlY3QgeD0iNDA0IiB5PSIxNzYiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuODUiLz4KICAgICAgPHJlY3QgeD0iNDA0IiB5PSIyMDYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMzUiLz4KICAgICAgPHJlY3QgeD0iNDA0IiB5PSIyNDgiIHdpZHRoPSIyNzYiIGhlaWdodD0iNzIiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjA4Ii8+CiAgICAgIDxyZWN0IHg9IjQyMCIgeT0iMjcwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjUiLz4KICAgICAgPHJlY3QgeD0iNDIwIiB5PSIyOTIiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4yNSIvPgogICAgICA8cmVjdCB4PSI0MDQiIHk9IjMzNiIgd2lkdGg9IjI3NiIgaGVpZ2h0PSI3MiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMDgiLz4KICAgICAgPHJlY3QgeD0iNDIwIiB5PSIzNTgiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuNSIvPgogICAgICA8cmVjdCB4PSI0MjAiIHk9IjM4MCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjI1Ii8+CiAgPC9nPgo8L3N2Zz4K" alt="واجهة تطبيق صحي مع لوحة متابعة" width="800" height="600" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <div>
+              <h3>تطبيق نبض الصحي</h3>
+              <p>واجهات وتجربة مستخدم · 4.8 على المتاجر</p>
+            </div>
+            <span class="work-card__arrow"><svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href="#work" data-delay="2">
+          <div class="work-card__media">
+            <span class="work-card__tag">هوية بصرية</span>
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLZhdi52KfZitmG2Kkg2YXYtNix2YjYuSDZh9mI2YrYqSDYqNi12LHZitipIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxMTE4MjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YjU1NjMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZhZGUiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9Ii4xOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRiNTU2MyIgc3RvcC1vcGFjaXR5PSIuMDYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8Y2xpcFBhdGggaWQ9IndpbiI+PHJlY3QgeD0iNjAiIHk9IjgwIiB3aWR0aD0iNjgwIiBoZWlnaHQ9IjQ2MCIgcng9IjE4Ii8+PC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjZmFkZSkiLz4KICA8Y2lyY2xlIGN4PSI2OTAiIGN5PSIxMjAiIHI9IjEyMCIgZmlsbD0iIzRiNTU2MyIgb3BhY2l0eT0iLjEwIi8+CiAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iNTIwIiByPSIxMDAiIGZpbGw9IiMxMTE4MjciIG9wYWNpdHk9Ii4xMCIvPgogIDxyZWN0IHg9IjYwIiB5PSI4MCIgd2lkdGg9IjY4MCIgaGVpZ2h0PSI0NjAiIHJ4PSIxOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTdlOWYzIi8+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI3dpbikiPgogICAgPHJlY3QgeD0iNjAiIHk9IjgwIiB3aWR0aD0iNjgwIiBoZWlnaHQ9IjQyIiBmaWxsPSIjZjZmN2ZiIi8+CiAgICA8Y2lyY2xlIGN4PSI4OCIgY3k9IjEwMSIgcj0iNSIgZmlsbD0iI2Q1ZDhlOCIvPjxjaXJjbGUgY3g9IjEwNiIgY3k9IjEwMSIgcj0iNSIgZmlsbD0iI2Q1ZDhlOCIvPjxjaXJjbGUgY3g9IjEyNCIgY3k9IjEwMSIgcj0iNSIgZmlsbD0iI2Q1ZDhlOCIvPgogICAgPHJlY3QgeD0iMTUwIiB5PSI5NCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiNlN2U5ZjMiLz4KICAgIDxyZWN0IHg9Ijg4IiB5PSIxNDYiIHdpZHRoPSI2MjAiIGhlaWdodD0iMzA0IiByeD0iMTYiIGZpbGw9IiMwYzEwMjMiLz4KICAgICAgPGNpcmNsZSBjeD0iMjEwIiBjeT0iMjQwIiByPSI0NiIgZmlsbD0iI2Y1OWUwYiIvPgogICAgICA8cGF0aCBkPSJNMjEwIDIxMCBMMjQwIDI2MiBMMTgwIDI2MiBaIiBmaWxsPSIjMGMxMDIzIi8+CiAgICAgIDxyZWN0IHg9IjMwMCIgeT0iMjA2IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIyIiByeD0iMTEiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii45Ii8+CiAgICAgIDxyZWN0IHg9IjMwMCIgeT0iMjQ0IiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0IiByeD0iNyIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjM1Ii8+CiAgICAgIDxnIG9wYWNpdHk9Ii45NSI+CiAgICAgICAgPHJlY3QgeD0iMTIwIiB5PSIzMzAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgcng9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMSIvPgogICAgICAgIDxyZWN0IHg9IjIxNiIgeT0iMzMwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjE2Ii8+CiAgICAgICAgPHJlY3QgeD0iMzEyIiB5PSIzMzAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgcng9IjEwIiBmaWxsPSIjZjU5ZTBiIiBvcGFjaXR5PSIuODUiLz4KICAgICAgICA8cmVjdCB4PSI0MDgiIHk9IjMzMCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4xIi8+CiAgICAgICAgPHJlY3QgeD0iNTA0IiB5PSIzMzAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgcng9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMTYiLz4KICAgICAgICA8cmVjdCB4PSI2MDAiIHk9IjMzMCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4xIi8+CiAgICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" alt="لوحة هوية بصرية لعلامة تجارية" width="800" height="600" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <div>
+              <h3>هوية أثر الاستثمارية</h3>
+              <p>هوية متكاملة · دليل استخدام من 48 صفحة</p>
+            </div>
+            <span class="work-card__arrow"><svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="أرقامنا">
+    <div class="container">
+      <div class="stats__grid">
+        <div class="stat">
+          <span class="stat__num" data-count="120" data-suffix="+">120+</span>
+          <span class="stat__label">مشروع منجز</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num" data-count="9">9</span>
+          <span class="stat__label">دول حول العالم</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num" data-count="98" data-suffix="%">98%</span>
+          <span class="stat__label">رضا العملاء</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num" data-count="12">12</span>
+          <span class="stat__label">عاماً من الخبرة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">كيف نعمل</span>
+        <h2>أربع مراحل واضحة، بلا مفاجآت</h2>
+        <p class="lead">تعرف في كل أسبوع ما تم إنجازه، وما القادم، وما يحتاج قراراً منك.</p>
+      </div>
+
+      <div class="process__grid">
+        <div class="step reveal" data-delay="1">
+          <span class="step__num">01</span>
+          <h3>الاستكشاف</h3>
+          <p>جلسة عمل لفهم أهدافك وجمهورك وقيودك، وتحديد مؤشرات النجاح قبل البدء.</p>
+        </div>
+        <div class="step reveal" data-delay="2">
+          <span class="step__num">02</span>
+          <h3>التخطيط</h3>
+          <p>نطاق عمل مكتوب، جدول زمني، وهيكل صفحات أو شاشات معتمد منك قبل التنفيذ.</p>
+        </div>
+        <div class="step reveal" data-delay="3">
+          <span class="step__num">03</span>
+          <h3>التنفيذ</h3>
+          <p>تصميم وتطوير على مراحل قصيرة، مع مراجعة أسبوعية وتعديلات ضمن نطاق العمل.</p>
+        </div>
+        <div class="step reveal" data-delay="4">
+          <span class="step__num">04</span>
+          <h3>الإطلاق والتحسين</h3>
+          <p>اختبار شامل قبل النشر، ثم متابعة الأداء وتحسينه بالأرقام بعد الإطلاق.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section--soft" id="testimonials">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">آراء العملاء</span>
+        <h2>ما يقوله من عمل معنا</h2>
+        <p class="lead">تقييمات حقيقية من مشاريع منجزة خلال العامين الماضيين.</p>
+      </div>
+
+      <div class="grid testimonials__grid">
+        <figure class="quote-card reveal" data-delay="1">
+          <div class="quote-card__stars" aria-label="تقييم 5 من 5">
+            <svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+          <blockquote>«أول مرة أشعر أن الفريق يفهم المنتج قبل أن يرسم أول شاشة. سلمونا منصة جاهزة، ودرّبوا فريقنا عليها، وما اختفوا بعد التسليم.»</blockquote>
+          <figcaption class="quote-card__person">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLYtdmI2LHYqSDYtNiu2LXZitipINio2K/ZitmE2KkiPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2MzYWVkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNhKSIvPgogIDxwYXRoIGQ9Ik0zOCA0NmMwLTE2IDEwLTI2IDIyLTI2czIyIDEwIDIyIDI2YzAgNC0yIDYtNCA0LTQtNC0xMC04LTE4LThzLTE0IDQtMTggOGMtMiAyLTQgMC00LTR6IiBmaWxsPSIjMGMxMDIzIiBvcGFjaXR5PSIuNTUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjUwIiByPSIyMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjkyIi8+CiAgPHBhdGggZD0iTTIyIDEyMGMwLTIxIDE3LTM0IDM4LTM0czM4IDEzIDM4IDM0eiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjkyIi8+Cjwvc3ZnPgo=" alt="" width="46" height="46" loading="lazy">
+            <div><strong>مها الشريف</strong><span>مديرة التسويق · مجموعة نماء</span></div>
+          </figcaption>
+        </figure>
+
+        <figure class="quote-card reveal" data-delay="2">
+          <div class="quote-card__stars" aria-label="تقييم 5 من 5">
+            <svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+          <blockquote>«المتجر الجديد ضاعف طلباتنا في ستة أشهر. أهم شيء عندهم أنهم يقيسون كل خطوة، ويقولون لك بصراحة ما نجح وما لم ينجح.»</blockquote>
+          <figcaption class="quote-card__person">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLYtdmI2LHYqSDYtNiu2LXZitipINio2K/ZitmE2KkiPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjQ1MzA5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjU5ZTBiIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNhKSIvPgogIDxwYXRoIGQ9Ik0zNiA1MmMwLTE4IDExLTMwIDI0LTMwczI0IDEyIDI0IDMwYzAgNi0zIDgtNiA0LTUtNi0xMC0xMi0xOC0xMnMtMTMgNi0xOCAxMmMtMyA0LTYgMi02LTR6IiBmaWxsPSIjMGMxMDIzIiBvcGFjaXR5PSIuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNTAiIHI9IjIwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuOTIiLz4KICA8cGF0aCBkPSJNMjIgMTIwYzAtMjEgMTctMzQgMzgtMzRzMzggMTMgMzggMzR6IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuOTIiLz4KPC9zdmc+Cg==" alt="" width="46" height="46" loading="lazy">
+            <div><strong>خالد العتيبي</strong><span>المؤسس · متجر بيت القهوة</span></div>
+          </figcaption>
+        </figure>
+
+        <figure class="quote-card reveal" data-delay="3">
+          <div class="quote-card__stars" aria-label="تقييم 5 من 5">
+            <svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+          <blockquote>«التزام بالمواعيد بشكل نادر. كل أسبوع كان عندنا عرض جاهز نجرّبه على مستخدمين حقيقيين، وده اختصر علينا شهوراً من التخمين.»</blockquote>
+          <figcaption class="quote-card__person">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLYtdmI2LHYqSDYtNiu2LXZitipINio2K/ZitmE2KkiPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGU3NDkwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjJkM2VlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNhKSIvPgogIDxwYXRoIGQ9Ik00MCA0NGMwLTE0IDktMjQgMjAtMjRzMjAgMTAgMjAgMjRjMCA1LTMgNy01IDMtMy01LTgtOS0xNS05cy0xMiA0LTE1IDljLTIgNC01IDItNS0zeiIgZmlsbD0iIzBjMTAyMyIgb3BhY2l0eT0iLjQ1Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii45MiIvPgogIDxwYXRoIGQ9Ik0yMiAxMjBjMC0yMSAxNy0zNCAzOC0zNHMzOCAxMyAzOCAzNHoiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii45MiIvPgo8L3N2Zz4K" alt="" width="46" height="46" loading="lazy">
+            <div><strong>ريم فؤاد</strong><span>مديرة المنتج · منصة رواق</span></div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">الأسعار</span>
+        <h2>باقات واضحة، بلا تكاليف مخفية</h2>
+        <p class="lead">اختر الباقة التي تناسب مرحلتك، ويمكنك الترقية أو الإيقاف في أي وقت.</p>
+        <div class="pricing__toggle" role="group" aria-label="دورة الفوترة">
+          <button type="button" data-period="monthly" aria-pressed="true">شهرياً</button>
+          <button type="button" data-period="yearly" aria-pressed="false">سنوياً</button>
+        </div>
+      </div>
+
+      <div class="pricing__grid">
+        <article class="plan reveal" data-delay="1">
+          <h2 class="plan__name">البداية</h2>
+          <p class="plan__desc">مناسبة للمشاريع الصغيرة التي تبدأ حضورها الرقمي.</p>
+          <p class="plan__price">
+            <span class="plan__amount" data-price-monthly="1900" data-price-yearly="1583">1,900</span>
+            <span class="plan__currency">ر.س</span>
+            <span class="plan__period">/ شهرياً</span>
+          </p>
+          <ul class="plan__features" role="list">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>صفحة هبوط واحدة</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>تصميم متجاوب بالكامل</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>تحسين أساسي لمحركات البحث</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>تقرير أداء شهري</li>
+            <li class="is-muted"><svg aria-hidden="true"><use href="#i-close"></use></svg>دعم عبر واتساب</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="#contact">اختر البداية</a>
+        </article>
+
+        <article class="plan plan--featured reveal" data-delay="2">
+          <span class="plan__flag">الأكثر اختياراً</span>
+          <h2 class="plan__name">النمو</h2>
+          <p class="plan__desc">للشركات التي تحتاج موقعاً كاملاً وحملات منتظمة.</p>
+          <p class="plan__price">
+            <span class="plan__amount" data-price-monthly="3900" data-price-yearly="3250">3,900</span>
+            <span class="plan__currency">ر.س</span>
+            <span class="plan__period">/ شهرياً</span>
+            <span class="plan__save">وفّر 17%</span>
+          </p>
+          <ul class="plan__features" role="list">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>موقع حتى 8 صفحات</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>هوية بصرية مصغّرة</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>تحسين متقدم لمحركات البحث</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>إدارة حملتين شهرياً</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>دعم أولوية خلال 24 ساعة</li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="#contact">اختر النمو</a>
+        </article>
+
+        <article class="plan reveal" data-delay="3">
+          <h2 class="plan__name">المتقدمة</h2>
+          <p class="plan__desc">فريق مخصص يعمل معك كشريك داخلي على المدى الطويل.</p>
+          <p class="plan__price">
+            <span class="plan__amount" data-price-monthly="7500" data-price-yearly="6250">7,500</span>
+            <span class="plan__currency">ر.س</span>
+            <span class="plan__period">/ شهرياً</span>
+            <span class="plan__save">وفّر 17%</span>
+          </p>
+          <ul class="plan__features" role="list">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>موقع أو متجر بلا حد للصفحات</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>هوية بصرية كاملة</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>مدير حساب مخصص</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>حملات ومحتوى شهري</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg>دعم فوري + تدريب الفريق</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="#contact">اختر المتقدمة</a>
+        </article>
+      </div>
+
+      <p class="lead" style="text-align:center;margin-block-start:2rem;font-size:var(--fs-sm);color:var(--muted)">
+        الأسعار لا تشمل ضريبة القيمة المضافة. <a href="pricing.html" style="color:var(--brand);font-weight:600">قارن الباقات بالتفصيل</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--soft" id="faq">
+    <div class="container">
+      <div class="faq__layout">
+        <div class="section-head reveal" style="margin-block-end:0">
+          <span class="eyebrow">أسئلة شائعة</span>
+          <h2>كل ما تريد معرفته قبل أن نبدأ</h2>
+          <p class="lead">لم تجد سؤالك؟ اكتب لنا وسنجيبك خلال يوم عمل واحد.</p>
+          <a class="btn btn--ghost" href="#contact">اسألنا مباشرة <svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+
+        <div class="faq__list reveal" data-delay="1" data-accordion-single>
+          <div class="faq__item is-open">
+            <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-btn-1">كم يستغرق تنفيذ المشروع؟<span class="faq__icon"><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></button></h3>
+            <div class="faq__a" id="faq-1" role="region" aria-labelledby="faq-btn-1"><div><p>صفحة الهبوط تستغرق من 5 إلى 10 أيام عمل. الموقع الكامل من 3 إلى 5 أسابيع، والمتجر من 4 إلى 6 أسابيع حسب عدد المنتجات وطرق الدفع. الجدول الزمني يُعتمد كتابياً قبل البدء.</p></div></div>
+          </div>
+
+          <div class="faq__item">
+            <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">هل تعملون مع عملاء خارج البلد؟<span class="faq__icon"><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></button></h3>
+            <div class="faq__a" id="faq-2" role="region" aria-labelledby="faq-btn-2"><div><p>نعم. عملنا مع عملاء في 9 دول، ونتعامل بالعربية والإنجليزية. الاجتماعات عن بُعد، والتسليم كله رقمي، والفارق الزمني لم يكن عائقاً في أي مشروع.</p></div></div>
+          </div>
+
+          <div class="faq__item">
+            <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">ما طرق الدفع المتاحة؟<span class="faq__icon"><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></button></h3>
+            <div class="faq__a" id="faq-3" role="region" aria-labelledby="faq-btn-3"><div><p>تحويل بنكي أو بطاقة. تُدفع 50% عند بدء المشروع و50% عند التسليم، والاشتراكات الشهرية تُدفع في بداية كل دورة.</p></div></div>
+          </div>
+
+          <div class="faq__item">
+            <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">هل أحصل على ملفات التصميم المصدرية؟<span class="faq__icon"><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></button></h3>
+            <div class="faq__a" id="faq-4" role="region" aria-labelledby="faq-btn-4"><div><p>نعم. تسليمك يشمل ملفات التصميم والكود المصدري كاملة، مع حقوق استخدام غير محدودة للمشروع. لا نحتفظ بأي جزء مقابل مبالغ إضافية.</p></div></div>
+          </div>
+
+          <div class="faq__item">
+            <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">هل يمكن تعديل الباقة لاحقاً؟<span class="faq__icon"><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></button></h3>
+            <div class="faq__a" id="faq-5" role="region" aria-labelledby="faq-btn-5"><div><p>بالتأكيد. يمكنك الترقية أو التخفيض في بداية أي دورة فوترة، ويُحسب الفرق تناسبياً دون رسوم إضافية.</p></div></div>
+          </div>
+
+          <div class="faq__item">
+            <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-btn-6">هل تقدمون دعماً بعد الإطلاق؟<span class="faq__icon"><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></button></h3>
+            <div class="faq__a" id="faq-6" role="region" aria-labelledby="faq-btn-6"><div><p>كل مشروع يشمل 30 يوماً من الدعم المجاني لإصلاح أي خلل بعد الإطلاق. بعدها يمكنك الاشتراك في باقة دعم شهرية أو التعامل بالتذاكر حسب الحاجة.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2>جاهز تبدأ مشروعك؟</h2>
+          <p>احجز استشارة 30 دقيقة مجاناً. نراجع فكرتك، ونقولك بصراحة إن كانت تحتاج تعديلاً قبل الإنفاق عليها.</p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="btn btn--light btn--lg" href="#contact">احجز استشارة مجانية</a>
+          <a class="btn btn--outline-light btn--lg" href="pricing.html">شاهد الأسعار</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container contact__layout">
+      <div>
+        <div class="section-head reveal" style="margin-block-end:1.75rem">
+          <span class="eyebrow">تواصل معنا</span>
+          <h2>أخبرنا عن مشروعك</h2>
+          <p class="lead">املأ النموذج ونعود إليك خلال يوم عمل واحد، أو تواصل معنا مباشرة عبر القنوات التالية.</p>
+        </div>
+
+        <div class="contact__info reveal" data-delay="1">
+          <div class="info-card">
+            <span class="info-card__ico"><svg aria-hidden="true"><use href="#i-mail"></use></svg></span>
+            <div><strong>البريد الإلكتروني</strong><span><a href="mailto:hello@example.com">hello@example.com</a></span></div>
+          </div>
+          <div class="info-card">
+            <span class="info-card__ico"><svg aria-hidden="true"><use href="#i-phone"></use></svg></span>
+            <div><strong>الهاتف</strong><span><a href="tel:+966500000000" dir="ltr">+966 50 000 0000</a></span></div>
+          </div>
+          <div class="info-card">
+            <span class="info-card__ico"><svg aria-hidden="true"><use href="#i-pin"></use></svg></span>
+            <div><strong>المكتب</strong><span>الرياض، حي العليا، طريق الملك فهد</span></div>
+          </div>
+          <div class="info-card">
+            <span class="info-card__ico"><svg aria-hidden="true"><use href="#i-clock"></use></svg></span>
+            <div><strong>ساعات العمل</strong><span>الأحد إلى الخميس، 9 صباحاً حتى 6 مساءً</span></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact__form reveal" data-delay="2" data-validate novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">الاسم الكامل <span aria-hidden="true">*</span></label>
+            <input class="input" type="text" id="name" name="name" placeholder="مثال: محمد العبدالله" required autocomplete="name">
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="email">البريد الإلكتروني <span aria-hidden="true">*</span></label>
+            <input class="input" type="email" id="email" name="email" placeholder="name@company.com" required autocomplete="email" dir="ltr">
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="phone">رقم الجوال</label>
+            <input class="input" type="tel" id="phone" name="phone" placeholder="+966 5X XXX XXXX" autocomplete="tel" dir="ltr">
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="service">الخدمة المطلوبة</label>
+            <select class="select" id="service" name="service">
+              <option value="">اختر خدمة</option>
+              <option>استراتيجية رقمية</option>
+              <option>تصميم واجهات وتجربة مستخدم</option>
+              <option>موقع أو متجر إلكتروني</option>
+              <option>هوية بصرية</option>
+              <option>تسويق وحملات</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">تفاصيل المشروع <span aria-hidden="true">*</span></label>
+          <textarea class="textarea" id="message" name="message" placeholder="اكتب لنا عن أهدافك، والجدول الزمني المتوقع، وأي تفاصيل تساعدنا على فهم المشروع." required></textarea>
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">
+          أرسل الطلب
+          <svg class="btn__icon" aria-hidden="true"><use href="#i-send"></use></svg>
+        </button>
+
+        <div class="form-success">
+          <svg aria-hidden="true" style="width:20px;height:20px;flex:none"><use href="#i-check"></use></svg>
+          تم استلام طلبك. سنعود إليك خلال يوم عمل واحد.
+        </div>
+
+        <p class="form-note">
+          <svg aria-hidden="true" style="width:16px;height:16px;flex:none;margin-block-start:.25rem"><use href="#i-shield"></use></svg>
+          <span>بياناتك تُستخدم للرد على طلبك فقط، ولا تُشارك مع أي طرف ثالث.</span>
+        </p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="brand" href="index.html" aria-label="سند، الصفحة الرئيسية">
+          <img class="brand__mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTYW5hZCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRmNDZlNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdjM2FlZCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9InVybCgjbGcpIi8+CiAgPHJlY3QgeD0iMTEiIHk9IjI2IiB3aWR0aD0iNiIgaGVpZ2h0PSIxMSIgcng9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii41NSIvPgogIDxyZWN0IHg9IjIxIiB5PSIxOSIgd2lkdGg9IjYiIGhlaWdodD0iMTgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPgogIDxyZWN0IHg9IjMxIiB5PSIxMiIgd2lkdGg9IjYiIGhlaWdodD0iMjUiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMzQiIGN5PSI4LjUiIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkiLz4KPC9zdmc+Cg==" alt="" width="40" height="40">
+          <span class="brand__name">سند<small>SANAD STUDIO</small></span>
+        </a>
+        <p>استوديو رقمي متكامل يساعد الشركات العربية على بناء منتجات وتجارب رقمية تعمل وتنمو.</p>
+        <ul class="socials" role="list">
+          <li><a href="#" aria-label="سند على منصة إكس"><svg aria-hidden="true"><use href="#i-x-social"></use></svg></a></li>
+          <li><a href="#" aria-label="سند على لينكدإن"><svg aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+          <li><a href="#" aria-label="سند على إنستغرام"><svg aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
+          <li><a href="#" aria-label="سند على يوتيوب"><svg aria-hidden="true"><use href="#i-youtube"></use></svg></a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>الشركة</h3>
+        <ul role="list">
+          <li><a href="about.html">عن الشركة</a></li>
+          <li><a href="about.html#team">فريق العمل</a></li>
+          <li><a href="#work">أعمالنا</a></li>
+          <li><a href="#contact">وظائف</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>الخدمات</h3>
+        <ul role="list">
+          <li><a href="#services">تصميم المواقع</a></li>
+          <li><a href="#services">المتاجر الإلكترونية</a></li>
+          <li><a href="#services">الهوية البصرية</a></li>
+          <li><a href="pricing.html">الأسعار</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>النشرة البريدية</h3>
+        <form class="newsletter" data-validate novalidate>
+          <label class="sr-only" for="news-email">بريدك الإلكتروني</label>
+          <div class="newsletter__row">
+            <input class="input" type="email" id="news-email" name="email" placeholder="بريدك الإلكتروني" required dir="ltr">
+            <button class="btn btn--primary" type="submit" aria-label="اشترك في النشرة">
+              <svg class="btn__icon" aria-hidden="true" style="transform:none"><use href="#i-arrow"></use></svg>
+            </button>
+          </div>
+          <span class="hint">رسالة واحدة شهرياً، بلا إزعاج. يمكنك إلغاء الاشتراك في أي وقت.</span>
+          <div class="form-success">
+            <svg aria-hidden="true" style="width:18px;height:18px;flex:none"><use href="#i-check"></use></svg>
+            تم الاشتراك بنجاح.
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p style="margin:0">© <span data-year>2026</span> سند. جميع الحقوق محفوظة.</p>
+      <ul role="list">
+        <li><a href="#">سياسة الخصوصية</a></li>
+        <li><a href="#">الشروط والأحكام</a></li>
+        <li><a href="docs/documentation.html">توثيق القالب</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="العودة إلى أعلى الصفحة">
+  <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+</button>
+
+<script>/* ==========================================================================
+   Sanad — main script (vanilla JS, no dependencies)
+   --------------------------------------------------------------------------
+   1. Theme (light / dark, remembered in localStorage)
+   2. Sticky header state
+   3. Mobile navigation
+   4. FAQ accordion
+   5. Scroll reveal
+   6. Animated counters
+   7. Pricing period switch
+   8. Form validation (demo mode, no backend)
+   9. Back to top + current year
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var html = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. THEME ------------------------------------------------------------- */
+  var THEME_KEY = 'sanad-theme';
+  var themeButtons = document.querySelectorAll('[data-theme-toggle]');
+
+  function applyTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#07080d' : '#ffffff');
+    themeButtons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(theme === 'dark'));
+      var label = theme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+
+  var stored = null;
+  try { stored = localStorage.getItem(THEME_KEY); } catch (e) {}
+  var forced = null;
+  try { forced = new URLSearchParams(window.location.search).get('theme'); } catch (e) {}
+  var initialTheme = (forced === 'dark' || forced === 'light')
+    ? forced
+    : (stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  applyTheme(initialTheme);
+
+  themeButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    });
+  });
+
+  /* 2. STICKY HEADER ----------------------------------------------------- */
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    if (!header) return;
+    header.classList.toggle('is-stuck', window.scrollY > 8);
+    var top = document.querySelector('.to-top');
+    if (top) top.classList.toggle('is-visible', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 3. MOBILE NAV -------------------------------------------------------- */
+  var nav = document.getElementById('primary-nav');
+  var navToggle = document.querySelector('[data-nav-toggle]');
+
+  function closeNav() {
+    if (!nav || !navToggle) return;
+    nav.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  if (nav && navToggle) {
+    navToggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) closeNav();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('is-open')) return;
+      if (nav.contains(e.target) || navToggle.contains(e.target)) return;
+      closeNav();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 1024) closeNav();
+    });
+  }
+
+  /* 4. FAQ ACCORDION ----------------------------------------------------- */
+  document.querySelectorAll('.faq__q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq__item');
+      var open = item.classList.contains('is-open');
+      var single = item.closest('[data-accordion-single]');
+      if (single) {
+        single.querySelectorAll('.faq__item.is-open').forEach(function (other) {
+          if (other === item) return;
+          other.classList.remove('is-open');
+          var b = other.querySelector('.faq__q');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+      }
+      item.classList.toggle('is-open', !open);
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+
+  /* 5. SCROLL REVEAL ----------------------------------------------------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* 6. COUNTERS ---------------------------------------------------------- */
+  var counters = document.querySelectorAll('[data-count]');
+  function runCounter(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduceMotion) { el.textContent = target + suffix; return; }
+    var start = performance.now();
+    var dur = 1400;
+    function frame(now) {
+      var p = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if (counters.length) {
+    if (!('IntersectionObserver' in window)) {
+      counters.forEach(function (el) {
+        el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix') || '');
+      });
+    } else {
+      var cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          runCounter(entry.target);
+          cio.unobserve(entry.target);
+        });
+      }, { threshold: 0.4 });
+      counters.forEach(function (el) { cio.observe(el); });
+    }
+  }
+
+  /* 7. PRICING PERIOD SWITCH -------------------------------------------- */
+  var periodButtons = document.querySelectorAll('[data-period]');
+  function setPeriod(period) {
+    periodButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-period') === period));
+    });
+    document.querySelectorAll('[data-price-monthly]').forEach(function (el) {
+      var value = period === 'yearly'
+        ? el.getAttribute('data-price-yearly')
+        : el.getAttribute('data-price-monthly');
+      el.textContent = Number(value).toLocaleString('en-US');
+    });
+    document.querySelectorAll('.plan__period').forEach(function (el) {
+      el.textContent = period === 'yearly' ? '/ شهرياً، تُدفع سنوياً' : '/ شهرياً';
+    });
+    document.querySelectorAll('.plan__save').forEach(function (el) {
+      el.classList.toggle('is-visible', period === 'yearly');
+    });
+  }
+  if (periodButtons.length) {
+    periodButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () { setPeriod(btn.getAttribute('data-period')); });
+    });
+  }
+
+  /* 8. FORMS (demo mode) ------------------------------------------------- */
+  function setError(field, message) {
+    field.classList.add('has-error');
+    var msg = field.querySelector('.error-msg');
+    if (msg) msg.textContent = message;
+    var input = field.querySelector('.input, .textarea');
+    if (input) input.setAttribute('aria-invalid', 'true');
+  }
+  function clearError(field) {
+    field.classList.remove('has-error');
+    var input = field.querySelector('.input, .textarea');
+    if (input) input.removeAttribute('aria-invalid');
+  }
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  document.querySelectorAll('form[data-validate]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      form.querySelectorAll('.field').forEach(function (field) {
+        clearError(field);
+        var input = field.querySelector('.input, .textarea');
+        if (!input) return;
+        var value = input.value.trim();
+        if (input.required && !value) {
+          setError(field, 'هذا الحقل مطلوب.');
+          ok = false;
+          return;
+        }
+        if (input.type === 'email' && value && !EMAIL_RE.test(value)) {
+          setError(field, 'يرجى إدخال بريد إلكتروني صحيح.');
+          ok = false;
+        }
+        if (input.type === 'tel' && value && value.replace(/[^0-9]/g, '').length < 7) {
+          setError(field, 'يرجى إدخال رقم هاتف صحيح.');
+          ok = false;
+        }
+      });
+      if (!ok) {
+        var firstBad = form.querySelector('.field.has-error .input, .field.has-error .textarea');
+        if (firstBad) firstBad.focus();
+        return;
+      }
+      var success = form.querySelector('.form-success');
+      var endpoint = form.getAttribute('data-endpoint');
+      if (success) {
+        success.classList.add('is-visible');
+        success.setAttribute('role', 'status');
+      }
+      form.reset();
+      if (endpoint) {
+        /* Connect your own handler here, e.g. fetch(endpoint, {method:'POST', body:new FormData(form)}) */
+      }
+    });
+    form.querySelectorAll('.input, .textarea').forEach(function (input) {
+      input.addEventListener('input', function () {
+        var field = input.closest('.field');
+        if (field && field.classList.contains('has-error')) clearError(field);
+      });
+    });
+  });
+
+  /* 9. BACK TO TOP + YEAR ------------------------------------------------ */
+  var toTop = document.querySelector('.to-top');
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+  document.querySelectorAll('[data-year]').forEach(function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
+})();
+</script>
+</body>
+                                                                                              </html>
